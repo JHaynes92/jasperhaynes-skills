@@ -3,11 +3,9 @@
 Claude skills I use myself, cleaned up so you can copy them. A skill is a text file with
 instructions that Claude reads when a task fits.
 
-| Skill | What it does | WAF* |
-|---|---|---|
-| [tweedehands-verkopen](skills/tweedehands-verkopen/SKILL.md) | Turns a few photos into a second-hand ad on Marktplaats or Tweakers: looks up a price, writes the ad in Dutch, shows you the draft, places it after your OK | 10/10 |
-
-*\* Wife acceptance factor. Not a scientific measurement.*
+| Skill | What it does |
+|---|---|
+| [tweedehands-verkopen](skills/tweedehands-verkopen/SKILL.md) | Turns a few photos into a second-hand ad on Marktplaats or Tweakers: looks up a price, writes the ad in Dutch, shows you the draft, places it after your OK |
 
 ## What you need
 
