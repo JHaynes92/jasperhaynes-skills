@@ -1,6 +1,6 @@
 ---
 name: tweedehands-verkopen
-description: 'Use when the user wants to sell second-hand items online ("zet dit op Marktplaats", "verkoop dit", "plaats op Tweakers", "wat is dit nog waard"), often with photos attached. Covers judging the item from photos, price research, timing, the draft, and placing ads on Marktplaats and Tweakers Vraag & Aanbod through Claude in Chrome.'
+description: 'Use when the user wants to sell second-hand items online ("zet dit op Marktplaats", "verkoop dit", "plaats op Tweakers", "wat is dit nog waard"), often with photos attached. Covers judging the item from photos, price research, timing, the draft, and placing ads on Marktplaats and Tweakers Vraag & Aanbod through Claude in Chrome. For an ad that is already online (repost, extend, change), use tweedehands-bijwerken.'
 ---
 
 # Tweedehands verkopen (Marktplaats en Tweakers)
@@ -30,7 +30,9 @@ Marktplaats and Tweakers. Ads go out in Dutch, without em dashes.
    for the rest.
 7. **Place** on Marktplaats, and on Tweakers when they want it (recipes below).
 8. **Check** the live ads and report: a table with item, price, delivery, link, plus anything
-   they still have to do.
+   they still have to do. Compare the live Marktplaats page with the draft, every feature included.
+9. **Keep the photos and links** in `~/tweedehands-advertenties/`: photos in a folder per item, a row
+   in `advertenties.md`. The skill `tweedehands-bijwerken` needs them later.
 
 ## Price research
 
@@ -126,6 +128,7 @@ Form check (`Totaal: € 0,00` also shows when no ad type is chosen yet, so `bun
     title: v('[name="title_nl-NL"]'),
     text: (document.querySelector('[contenteditable=true]')?.innerText || '').split(/\n+/).filter(Boolean),
     features: all('select[name^="singleSelectAttribute"]').map(s => s.name.slice(22, -1) + ': ' + (s.value ? s.selectedOptions[0].text : 'EMPTY')),
+    checked: all('[name^="multiSelectAttribute"]').map(e => (e.closest('label')?.innerText || document.querySelector(`label[for="${e.id}"]`)?.innerText || e.value).trim() + ': ' + (e.checked ? 'YES' : 'no')),
     price: v('[name="price.value"]'), minBid: v('[name="price.minimumBidPrice"]'),
     delivery: v('[name="deliveryMethod"]:checked'), parcel: v('[name="packageSize"]:checked'),
     carriers: all('[name="shippingMethod"]:checked').map(e => e.value),
